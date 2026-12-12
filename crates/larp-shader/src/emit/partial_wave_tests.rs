@@ -333,7 +333,8 @@ fn a_mask_parked_in_lanes_that_hold_other_scalars_translates_on_a_64_lane_host()
 /// classification of `v_permlane16_b32` / `v_permlanex16_b32` alone decides the wave size:
 /// on a host of 32-lane waves the wave64 program runs as waves of 32, each host wave one
 /// half of a console wave, reading the lane index. Without the classification the
-/// cross-lane lowering stops at its debug assert, and this test fails.
+/// cross-lane lowering stops at its debug assert, and this test fails. The lane-index read
+/// the test asserts is emitted either way; the assert is what the classification decides.
 #[test]
 fn a_permlane_only_wave64_program_translates_on_a_host_of_32_lane_waves() {
     let mut body = vec![vop1(0x01, 6, 256)]; // v_mov_b32 v6, v0
